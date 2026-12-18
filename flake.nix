@@ -55,13 +55,20 @@
               runHook postInstall
             '';
           };
+
+          # nixpkgs builds the Linux libusb backend everywhere. On macOS the HID
+          # driver owns HalfKay and libusb cannot detach it, so use IOKit.
+          teensyLoader = pkgs.teensy-loader-cli.overrideAttrs (pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+            makeFlags = [ "OS=MACOSX" "SDK=$(SDKROOT)" ];
+            buildInputs = [ ];
+          });
         in
         {
           default = firmware;
 
           flash = pkgs.writeShellApplication {
             name = "flash";
-            runtimeInputs = [ pkgs.teensy-loader-cli ];
+            runtimeInputs = [ teensyLoader ];
             text = ''
               echo "Waiting for the bootloader: hold the key beside Rec1 for one second."
               teensy-loader-cli --mcu=atmega32u4 -w -v ${firmware}/*.hex
