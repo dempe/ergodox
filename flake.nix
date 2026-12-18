@@ -1,0 +1,61 @@
+{
+  description = "ErgoDox EZ firmware";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    qmk_firmware = {
+      url = "git+https://github.com/zsa/qmk_firmware?ref=firmware25&rev=677f1bb8272a2ae591e95acde14afbc52b7c42fb&submodules=1";
+      flake = false;
+    };
+  };
+
+  outputs = { nixpkgs, qmk_firmware, ... }:
+    let
+      keyboard = "zsa/ergodox_ez/m32u4/base";
+      keymap = "cld";
+      keymapDir = "keyboards/zsa/ergodox_ez/keymaps/${keymap}";
+      systems = [ "aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux" ];
+      forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+    in
+    {
+      packages = forAllSystems (pkgs:
+        let
+          keymapSrc = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [
+              ./config.h
+              ./keymap.c
+              ./keymap.json
+              ./rules.mk
+              ./windows.h
+            ];
+          };
+        in
+        {
+          default = pkgs.stdenvNoCC.mkDerivation {
+            name = "ergodox-${keymap}-firmware";
+            src = qmk_firmware;
+            nativeBuildInputs = [ pkgs.qmk ];
+
+            postPatch = ''
+              patchShebangs util
+              cp -r ${keymapSrc} ${keymapDir}
+              chmod -R u+w ${keymapDir}
+            '';
+
+            buildPhase = ''
+              runHook preBuild
+              export HOME=$TMPDIR
+              make ${keyboard}:${keymap} SKIP_GIT=yes SKIP_VERSION=yes ALLOW_WARNINGS=yes
+              runHook postBuild
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              install -Dm644 -t $out *.hex
+              runHook postInstall
+            '';
+          };
+        });
+    };
+}
