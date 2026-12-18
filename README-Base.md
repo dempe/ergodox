@@ -8,8 +8,6 @@ Test in a disposable document. Try select all and copy, then hold Left Alt, tap 
 
 ## Rebuild
 
-Use ZSA's qmk_firmware at 677f1bb8272a2ae591e95acde14afbc52b7c42fb with its submodules. Copy tiger into keyboards/zsa/ergodox_ez/m32u4/keymaps/ and run
+Run `make` to build zsa_ergodox_ez_m32u4_base_cld.hex. The flake pins ZSA's qmk_firmware (firmware25 at 677f1bb8272a2ae591e95acde14afbc52b7c42fb) and the toolchain. Nix only sees files git tracks, so `git add` new keymap files before building. `make clean` removes the build output.
 
-    qmk compile -kb zsa/ergodox_ez/m32u4/base -km tiger
-
-Edit tiger/windows.h to adjust the letters. Future Oryx exports omit custom edits. Keep windows.h, KEY_OVERRIDE_ENABLE in rules.mk, the include and windows_active assignment in keymap.c. Adjust the bit index if Windows moves from layer 5.
+Edit windows.h to adjust the letters. Future Oryx exports omit custom edits. Keep windows.h, KEY_OVERRIDE_ENABLE in rules.mk, the include and windows_active assignment in keymap.c. Adjust the bit index if Windows moves from layer 5.
