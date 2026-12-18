@@ -3,4 +3,4 @@
 *.elf
 *.bin
 *.md5
-.build/
+build/
