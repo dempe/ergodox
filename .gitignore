@@ -1,0 +1,6 @@
+*.log
+*.hex
+*.elf
+*.bin
+*.md5
+.build/
