@@ -15,7 +15,7 @@ enum custom_keycodes {
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [0] = LAYOUT_ergodox_pretty(
-    LALT(LCTL(KC_DELETE)),KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, BOOT_HOLD,      DM_REC1,                                        DM_REC2,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LGUI(LSFT(KC_Q)),
+    LALT(LCTL(KC_DELETE)),KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, BOOT_HOLD,      DM_REC1,                                        DM_REC2,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LGUI(LCTL(KC_Q)),
     LT(4, KC_TAB),  KC_Q,           KC_W,           KC_E,           KC_R,           KC_T,           DM_RSTP,                                        DM_RSTP,        KC_Y,           KC_U,           KC_I,           KC_O,           KC_P,           LT(4, KC_SCLN),
     MT(MOD_LCTL, KC_ESCAPE),KC_A,           KC_S,           KC_D,           KC_F,           KC_G,                                                                           KC_H,           KC_J,           KC_K,           KC_L,           KC_ENTER,       KC_QUOTE,
     MT(MOD_LSFT, KC_GRAVE),KC_Z,           KC_X,           KC_C,           KC_V,           KC_B,           DM_PLY1,                                        DM_PLY2,        KC_N,           KC_M,           KC_COMMA,       KC_DOT,         KC_SLASH,       MT(MOD_RSFT, KC_BSLS),
