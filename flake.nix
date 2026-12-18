@@ -58,9 +58,19 @@
 
           # nixpkgs builds the Linux libusb backend everywhere. On macOS the HID
           # driver owns HalfKay and libusb cannot detach it, so use IOKit.
+          # IOKit mode opens every HID device, which fails with exclusive access
+          # while Karabiner-Elements holds the keyboards, so match only PJRC's
+          # vendor ID.
           teensyLoader = pkgs.teensy-loader-cli.overrideAttrs (pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
             makeFlags = [ "OS=MACOSX" "SDK=$(SDKROOT)" ];
             buildInputs = [ ];
+            postPatch = ''
+              substituteInPlace teensy_loader_cli.c --replace-fail \
+                '	IOHIDManagerSetDeviceMatching(hid_manager, dict);' \
+                '	{ int vid = 0x16C0; CFNumberRef v = CFNumberCreate(kCFAllocatorDefault, kCFNumberIntType, &vid);
+              	  CFDictionarySetValue(dict, CFSTR(kIOHIDVendorIDKey), v); CFRelease(v); }
+              	IOHIDManagerSetDeviceMatching(hid_manager, dict);'
+            '';
           });
         in
         {
