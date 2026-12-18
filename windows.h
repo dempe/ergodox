@@ -12,7 +12,7 @@ static bool windows_active;
     .replacement = LCTL(k) }
 
 const key_override_t *key_overrides[] = {
-    WIN_CTRL(KC_A), WIN_CTRL(KC_C), WIN_CTRL(KC_F), WIN_CTRL(KC_L),
+    WIN_CTRL(KC_A), WIN_CTRL(KC_C), WIN_CTRL(KC_F), WIN_CTRL(KC_K), WIN_CTRL(KC_L),
     WIN_CTRL(KC_N), WIN_CTRL(KC_O), WIN_CTRL(KC_P), WIN_CTRL(KC_R),
     WIN_CTRL(KC_S), WIN_CTRL(KC_T), WIN_CTRL(KC_V), WIN_CTRL(KC_W),
     WIN_CTRL(KC_X), WIN_CTRL(KC_Z),
