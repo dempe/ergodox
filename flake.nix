@@ -30,9 +30,8 @@
               ./windows.h
             ];
           };
-        in
-        {
-          default = pkgs.stdenvNoCC.mkDerivation {
+
+          firmware = pkgs.stdenvNoCC.mkDerivation {
             name = "ergodox-${keymap}-firmware";
             src = qmk_firmware;
             nativeBuildInputs = [ pkgs.qmk ];
@@ -54,6 +53,18 @@
               runHook preInstall
               install -Dm644 -t $out *.hex
               runHook postInstall
+            '';
+          };
+        in
+        {
+          default = firmware;
+
+          flash = pkgs.writeShellApplication {
+            name = "flash";
+            runtimeInputs = [ pkgs.teensy-loader-cli ];
+            text = ''
+              echo "Waiting for the bootloader: hold the key beside Rec1 for one second."
+              teensy-loader-cli --mcu=atmega32u4 -w -v ${firmware}/*.hex
             '';
           };
         });

@@ -1,6 +1,6 @@
 # ErgoDox EZ Base • yPo7P / Qz0ADD
 
-Run `make`, then flash build/zsa_ergodox_ez_m32u4_base_cld.hex with ZSA Keymapp using its local firmware option. Hold the left top-row key beside Rec1 for one second to enter the bootloader instead of using the reset pin. To undo, flash the original Oryx HEX inside rollback. Both target zsa/ergodox_ez/m32u4/base. The original MD5 matched the export.
+Run `make flash`, then hold the left top-row key beside Rec1 for one second to enter the bootloader. Firmware without that key needs the reset pin instead. Keymapp's local firmware option also accepts build/zsa_ergodox_ez_m32u4_base_cld.hex. To undo, flash the original Oryx HEX inside rollback. Both target zsa/ergodox_ez/m32u4/base. The original MD5 matched the export.
 
 Toggle Windows mode with the existing layer 5 toggle. Hold Left Alt and tap A C F L N O P R S T V W X or Z to send Ctrl plus the letter. Shift carries through, so Shift+Alt+T sends Ctrl+Shift+T. Ctrl, GUI or Right Alt held alongside Left Alt bypasses these overrides. Native Left Alt menu commands for mapped letters are displaced. Tab, Q, Space, arrows and Backspace retain their existing actions. The Mac layer has no overrides.
 
